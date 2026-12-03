@@ -6,7 +6,7 @@ const REPOSITORY_OWNER = 'jsdelivr';
 const REPOSITORY_NAME = 'ghost-jsdelivr';
 const REPOSITORY_ID = 'MDEwOlJlcG9zaXRvcnkxMDMyOTk5MDc=';
 const CATEGORY_ID = 'DIC_kwDOBig7Q84DDP0W';
-const LOOKBACK_MS = 24 * 60 * 60 * 1000;
+const LOOKBACK_MS = 30 * 24 * 60 * 60 * 1000;
 
 const fetchResponse = async (url, type) => {
 	const response = await fetch(url, {
@@ -138,7 +138,7 @@ module.exports = async ({ github, core }) => {
 		if (hasFailures) {
 			core.setFailed('Unable to process one or more recent posts.');
 		} else {
-			core.info('No posts were published in the past 24 hours.');
+			core.info('No posts were published in the past 30 days.');
 		}
 
 		return;
